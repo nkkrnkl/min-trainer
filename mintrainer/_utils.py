@@ -19,9 +19,9 @@ def dataframe_to_tokenized_dataset(df: pd.DataFrame, tokenizer) -> Dataset:
     dataset = Dataset.from_pandas(df)
     
     tokenized_dataset = dataset.map(
-        lambda batch: tokenizer(batch['text'], padding=True, truncation=True, return_tensors="pt"),
+        lambda batch: tokenizer(batch['text'], truncation=True),
         batched=True,
-        batch_size=(dataset.shape[0]+1),
+        batch_size=1000,
         remove_columns=["text"]
     )
     
@@ -33,8 +33,8 @@ def compute_metrics(eval_pred):
     predictions = logits.argmax(axis=-1)
     
     return {
-        'f1': f1_score(labels, predictions, average='weighted'),
+        'f1': f1_score(labels, predictions, average='weighted', zero_division=0),
         'accuracy': accuracy_score(labels, predictions),
-        'precision': precision_score(labels, predictions, average='weighted'),
-        'recall': recall_score(labels, predictions, average='weighted')
+        'precision': precision_score(labels, predictions, average='weighted', zero_division=0),
+        'recall': recall_score(labels, predictions, average='weighted', zero_division=0)
     }

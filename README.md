@@ -25,12 +25,12 @@ pip install .
 To train a ModernBERT model on four categories from the `sklearn` `20newsgroups` dataset, run the following:
 
 ```Python
-from mintrainer._sample_dataset_utils import get_newsgroup_df_and_targets
+from mintrainer._sample_dataset_utils import get_newsgroup_df_and_target_names
 from mintrainer.main import MinTrainer
 
 
-train_df, categories = get_newsgroup_df_and_targets(subset='train')
-test_df, _ = get_newsgroup_df_and_targets(subset='test')
+train_df, categories = get_newsgroup_df_and_target_names(subset='train')
+test_df, _ = get_newsgroup_df_and_target_names(subset='test')
 
 MinTrainer(
     train_df = train_df, # pd.DataFrame with 2 columns: `text` (as str) and `labels` (as int)
